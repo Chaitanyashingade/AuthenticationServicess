@@ -37,7 +37,7 @@ public class RestControllers {
 
    @PostMapping("/login")
     public ResponseEntity<String> loginEmployee(@RequestBody EmpRegistration emp){
-
+       System.out.println("jjj");
         UsernamePasswordAuthenticationToken token =
                new UsernamePasswordAuthenticationToken(
                         emp.getEmail(),
@@ -51,6 +51,7 @@ public class RestControllers {
     if(authentication.isAuthenticated()){
         String CreateToken=jwtService.generateToken(emp3);
         return new ResponseEntity<>(CreateToken,HttpStatus.CREATED);
+
     }
  return new ResponseEntity<>("Invalid Credential",HttpStatus.BAD_GATEWAY);
    }
