@@ -37,7 +37,7 @@ public class RestControllers {
 
    @PostMapping("/login")
     public ResponseEntity<String> loginEmployee(@RequestBody EmpRegistration emp){
-       System.out.println("jjj");
+
         UsernamePasswordAuthenticationToken token =
                new UsernamePasswordAuthenticationToken(
                         emp.getEmail(),

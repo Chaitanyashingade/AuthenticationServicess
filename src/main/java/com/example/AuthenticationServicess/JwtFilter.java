@@ -23,13 +23,18 @@ public class JwtFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         String header=request.getHeader("Authorization");
+
         if(header!=null && header.startsWith("Bearer ")){
+
             String token=header.substring(7);
+
             String userName=jwtService.extractUsername(token);
+
             UserDetails user=empService.loadUserByUsername(userName);
+
             UsernamePasswordAuthenticationToken auth=new UsernamePasswordAuthenticationToken(user,null,user.getAuthorities());
-            System.out.println("Username : " + user.getUsername());
-            System.out.println("Authorities : " + user.getAuthorities());
+
+            
             SecurityContextHolder.getContext().setAuthentication(auth);
         }
         filterChain.doFilter(request, response);
